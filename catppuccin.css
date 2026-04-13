@@ -1,0 +1,406 @@
+/*
+ * Catppuccin palette for Border Catppuccin
+ * Palette source: https://github.com/catppuccin/catppuccin (MIT License)
+ * HSL values sourced from https://cdn.jsdelivr.net/npm/@catppuccin/palette/css/catppuccin.css
+ *
+ * Style guide: https://github.com/catppuccin/catppuccin/blob/main/docs/style-guide.md
+ *   Background pane  → Base
+ *   Secondary panes  → Crust, Mantle
+ *   Surface elements → Surface 0/1/2
+ *   Overlays         → Overlay 0/1/2
+ *   Body / headlines → Text
+ *   Sub-headlines    → Subtext 0/1
+ *   Links            → Blue
+ *   Success          → Green
+ *   Warnings         → Yellow
+ *   Errors           → Red
+ *   Selection bg     → Overlay 2 (at opacity)
+ *
+ * Light  → Latte
+ * Dark   → Mocha (default) | Macchiato | Frappé (via Style Settings class-select)
+ * Accent → Mauve (default) — override with ctp-accent-* class via Style Settings
+ */
+
+/* ============================================================
+   LATTE  (light mode)
+   ============================================================ */
+.theme-light {
+    /* — Raw palette — */
+    --ctp-rosewater: #dc8a78;
+    --ctp-flamingo:  #dd7878;
+    --ctp-pink:      #ea76cb;
+    --ctp-mauve:     #8839ef;
+    --ctp-red:       #d20f39;
+    --ctp-maroon:    #e64553;
+    --ctp-peach:     #fe640b;
+    --ctp-yellow:    #df8e1d;
+    --ctp-green:     #40a02b;
+    --ctp-teal:      #179299;
+    --ctp-sky:       #04a5e5;
+    --ctp-sapphire:  #209fb5;
+    --ctp-blue:      #1e66f5;
+    --ctp-lavender:  #7287fd;
+    --ctp-text:      #4c4f69;
+    --ctp-subtext1:  #5c5f77;
+    --ctp-subtext0:  #6c6f85;
+    --ctp-overlay2:  #7c7f93;
+    --ctp-overlay1:  #8c8fa1;
+    --ctp-overlay0:  #9ca0b0;
+    --ctp-surface2:  #acb0be;
+    --ctp-surface1:  #bcc0cc;
+    --ctp-surface0:  #ccd0da;
+    --ctp-base:      #eff1f5;
+    --ctp-mantle:    #e6e9ef;
+    --ctp-crust:     #dce0e8;
+
+    /* — Base color scale (style guide mapping) — */
+    --color-base-00:  #eff1f5;   /* base      — background pane   */
+    --color-base-05:  #f2f4f9;
+    --color-base-10:  #e6e9ef;   /* mantle    — secondary pane    */
+    --color-base-15:  #dce0e8;   /* crust     — secondary pane    */
+    --color-base-20:  #ccd0da;   /* surface0  — surface element   */
+    --color-base-25:  #bcc0cc;   /* surface1  — surface element   */
+    --color-base-30:  #acb0be;   /* surface2  — surface element   */
+    --color-base-35:  #9ca0b0;   /* overlay0  — overlay           */
+    --color-base-40:  #8c8fa1;   /* overlay1  — overlay           */
+    --color-base-50:  #7c7f93;   /* overlay2  — overlay / selection bg */
+    --color-base-60:  #6c6f85;   /* subtext0  — sub-headline      */
+    --color-base-70:  #5c5f77;   /* subtext1  — sub-headline      */
+    --color-base-100: #4c4f69;   /* text      — body / headline   */
+
+    /* — Text (style guide: text→Text, muted→Subtext1, faint→Overlay1) — */
+    --text-normal: #4c4f69;
+    --text-muted:  #5c5f77;
+    --text-faint:  #8c8fa1;
+
+    /* — Semantic colors — */
+    --color-red-rgb:    210, 15, 57;    /* red    — errors   */
+    --color-red:        rgb(var(--color-red-rgb));
+    --color-green-rgb:  64, 160, 43;    /* green  — success  */
+    --color-green:      rgb(var(--color-green-rgb));
+    --color-orange-rgb: 254, 100, 11;   /* peach  — warning  */
+    --color-orange:     rgb(var(--color-orange-rgb));
+    --color-yellow-rgb: 223, 142, 29;   /* yellow — warning  */
+    --color-yellow:     rgb(var(--color-yellow-rgb));
+    --color-cyan-rgb:   23, 146, 153;   /* teal   */
+    --color-cyan:       rgb(var(--color-cyan-rgb));
+    --color-blue-rgb:   30, 102, 245;   /* blue   — links    */
+    --color-blue:       rgb(var(--color-blue-rgb));
+    --color-purple-rgb: 136, 57, 239;   /* mauve  */
+    --color-purple:     rgb(var(--color-purple-rgb));
+    --color-pink-rgb:   234, 118, 203;  /* pink   */
+    --color-pink:       rgb(var(--color-pink-rgb));
+
+    /* — Default accent: Mauve (official HSL) — */
+    --accent-light-h: 266.044;
+    --accent-light-s: 85.047%;
+    --accent-light-l: 58.039%;
+}
+
+/* ============================================================
+   MOCHA  (dark, default)
+   ============================================================ */
+.theme-dark {
+    /* — Raw palette — */
+    --ctp-rosewater: #f5e0dc;
+    --ctp-flamingo:  #f2cdcd;
+    --ctp-pink:      #f5c2e7;
+    --ctp-mauve:     #cba6f7;
+    --ctp-red:       #f38ba8;
+    --ctp-maroon:    #eba0ac;
+    --ctp-peach:     #fab387;
+    --ctp-yellow:    #f9e2af;
+    --ctp-green:     #a6e3a1;
+    --ctp-teal:      #94e2d5;
+    --ctp-sky:       #89dceb;
+    --ctp-sapphire:  #74c7ec;
+    --ctp-blue:      #89b4fa;
+    --ctp-lavender:  #b4befe;
+    --ctp-text:      #cdd6f4;
+    --ctp-subtext1:  #bac2de;
+    --ctp-subtext0:  #a6adc8;
+    --ctp-overlay2:  #9399b2;
+    --ctp-overlay1:  #7f849c;
+    --ctp-overlay0:  #6c7086;
+    --ctp-surface2:  #585b70;
+    --ctp-surface1:  #45475a;
+    --ctp-surface0:  #313244;
+    --ctp-base:      #1e1e2e;
+    --ctp-mantle:    #181825;
+    --ctp-crust:     #11111b;
+
+    /* — Base color scale — */
+    --color-base-00:  #1e1e2e;   /* base      */
+    --color-base-10:  #181825;   /* mantle    */
+    --color-base-15:  #11111b;   /* crust     */
+    --color-base-20:  #313244;   /* surface0  */
+    --color-base-25:  #45475a;   /* surface1  */
+    --color-base-30:  #585b70;   /* surface2  */
+    --color-base-35:  #6c7086;   /* overlay0  */
+    --color-base-40:  #7f849c;   /* overlay1  */
+    --color-base-50:  #9399b2;   /* overlay2  */
+    --color-base-60:  #a6adc8;   /* subtext0  */
+    --color-base-70:  #bac2de;   /* subtext1  */
+    --color-base-100: #cdd6f4;   /* text      */
+
+    /* — Text — */
+    --text-normal: #cdd6f4;
+    --text-muted:  #bac2de;
+    --text-faint:  #9399b2;
+
+    /* — Semantic colors — */
+    --color-red-rgb:    243, 139, 168;
+    --color-red:        rgb(var(--color-red-rgb));
+    --color-green-rgb:  166, 227, 161;
+    --color-green:      rgb(var(--color-green-rgb));
+    --color-orange-rgb: 250, 179, 135;
+    --color-orange:     rgb(var(--color-orange-rgb));
+    --color-yellow-rgb: 249, 226, 175;
+    --color-yellow:     rgb(var(--color-yellow-rgb));
+    --color-cyan-rgb:   148, 226, 213;
+    --color-cyan:       rgb(var(--color-cyan-rgb));
+    --color-blue-rgb:   137, 180, 250;
+    --color-blue:       rgb(var(--color-blue-rgb));
+    --color-purple-rgb: 203, 166, 247;
+    --color-purple:     rgb(var(--color-purple-rgb));
+    --color-pink-rgb:   245, 194, 231;
+    --color-pink:       rgb(var(--color-pink-rgb));
+
+    /* — Default accent: Mauve (official HSL) — */
+    --accent-dark-h: 267.407;
+    --accent-dark-s: 83.505%;
+    --accent-dark-l: 80.980%;
+}
+
+/* ============================================================
+   FRAPPE  (dark variant)
+   ============================================================ */
+.theme-dark.ctp-frappe {
+    --ctp-rosewater: #f2d5cf;
+    --ctp-flamingo:  #eebebe;
+    --ctp-pink:      #f4b8e4;
+    --ctp-mauve:     #ca9ee6;
+    --ctp-red:       #e78284;
+    --ctp-maroon:    #ea999c;
+    --ctp-peach:     #ef9f76;
+    --ctp-yellow:    #e5c890;
+    --ctp-green:     #a6d189;
+    --ctp-teal:      #81c8be;
+    --ctp-sky:       #99d1db;
+    --ctp-sapphire:  #85c1dc;
+    --ctp-blue:      #8caaee;
+    --ctp-lavender:  #babbf1;
+    --ctp-text:      #c6d0f5;
+    --ctp-subtext1:  #b5bfe2;
+    --ctp-subtext0:  #a5adce;
+    --ctp-overlay2:  #949cbb;
+    --ctp-overlay1:  #838ba7;
+    --ctp-overlay0:  #737994;
+    --ctp-surface2:  #626880;
+    --ctp-surface1:  #51576d;
+    --ctp-surface0:  #414559;
+    --ctp-base:      #303446;
+    --ctp-mantle:    #292c3c;
+    --ctp-crust:     #232634;
+
+    --color-base-00:  #303446;
+    --color-base-10:  #292c3c;
+    --color-base-15:  #232634;
+    --color-base-20:  #414559;
+    --color-base-25:  #51576d;
+    --color-base-30:  #626880;
+    --color-base-35:  #737994;
+    --color-base-40:  #838ba7;
+    --color-base-50:  #949cbb;
+    --color-base-60:  #a5adce;
+    --color-base-70:  #b5bfe2;
+    --color-base-100: #c6d0f5;
+
+    --text-normal: #c6d0f5;
+    --text-muted:  #b5bfe2;
+    --text-faint:  #949cbb;
+
+    --color-red-rgb:    231, 130, 132;
+    --color-red:        rgb(var(--color-red-rgb));
+    --color-green-rgb:  166, 209, 137;
+    --color-green:      rgb(var(--color-green-rgb));
+    --color-orange-rgb: 239, 159, 118;
+    --color-orange:     rgb(var(--color-orange-rgb));
+    --color-yellow-rgb: 229, 200, 144;
+    --color-yellow:     rgb(var(--color-yellow-rgb));
+    --color-cyan-rgb:   129, 200, 190;
+    --color-cyan:       rgb(var(--color-cyan-rgb));
+    --color-blue-rgb:   140, 170, 238;
+    --color-blue:       rgb(var(--color-blue-rgb));
+    --color-purple-rgb: 202, 158, 230;
+    --color-purple:     rgb(var(--color-purple-rgb));
+    --color-pink-rgb:   244, 184, 228;
+    --color-pink:       rgb(var(--color-pink-rgb));
+
+    /* — Default accent: Mauve Frappé (official HSL) — */
+    --accent-dark-h: 276.667;
+    --accent-dark-s: 59.016%;
+    --accent-dark-l: 76.078%;
+}
+
+/* ============================================================
+   MACCHIATO  (dark variant)
+   ============================================================ */
+.theme-dark.ctp-macchiato {
+    --ctp-rosewater: #f4dbd6;
+    --ctp-flamingo:  #f0c6c6;
+    --ctp-pink:      #f5bde6;
+    --ctp-mauve:     #c6a0f6;
+    --ctp-red:       #ed8796;
+    --ctp-maroon:    #ee99a0;
+    --ctp-peach:     #f5a97f;
+    --ctp-yellow:    #eed49f;
+    --ctp-green:     #a6da95;
+    --ctp-teal:      #8bd5ca;
+    --ctp-sky:       #91d7e3;
+    --ctp-sapphire:  #7dc4e4;
+    --ctp-blue:      #8aadf4;
+    --ctp-lavender:  #b7bdf8;
+    --ctp-text:      #cad3f5;
+    --ctp-subtext1:  #b8c0e0;
+    --ctp-subtext0:  #a5adcb;
+    --ctp-overlay2:  #939ab7;
+    --ctp-overlay1:  #8087a2;
+    --ctp-overlay0:  #6e738d;
+    --ctp-surface2:  #5b6078;
+    --ctp-surface1:  #494d64;
+    --ctp-surface0:  #363a4f;
+    --ctp-base:      #24273a;
+    --ctp-mantle:    #1e2030;
+    --ctp-crust:     #181926;
+
+    --color-base-00:  #24273a;
+    --color-base-10:  #1e2030;
+    --color-base-15:  #181926;
+    --color-base-20:  #363a4f;
+    --color-base-25:  #494d64;
+    --color-base-30:  #5b6078;
+    --color-base-35:  #6e738d;
+    --color-base-40:  #8087a2;
+    --color-base-50:  #939ab7;
+    --color-base-60:  #a5adcb;
+    --color-base-70:  #b8c0e0;
+    --color-base-100: #cad3f5;
+
+    --text-normal: #cad3f5;
+    --text-muted:  #b8c0e0;
+    --text-faint:  #939ab7;
+
+    --color-red-rgb:    237, 135, 150;
+    --color-red:        rgb(var(--color-red-rgb));
+    --color-green-rgb:  166, 218, 149;
+    --color-green:      rgb(var(--color-green-rgb));
+    --color-orange-rgb: 245, 169, 127;
+    --color-orange:     rgb(var(--color-orange-rgb));
+    --color-yellow-rgb: 238, 212, 159;
+    --color-yellow:     rgb(var(--color-yellow-rgb));
+    --color-cyan-rgb:   139, 213, 202;
+    --color-cyan:       rgb(var(--color-cyan-rgb));
+    --color-blue-rgb:   138, 173, 244;
+    --color-blue:       rgb(var(--color-blue-rgb));
+    --color-purple-rgb: 198, 160, 246;
+    --color-purple:     rgb(var(--color-purple-rgb));
+    --color-pink-rgb:   245, 189, 230;
+    --color-pink:       rgb(var(--color-pink-rgb));
+
+    /* — Default accent: Mauve Macchiato (official HSL) — */
+    --accent-dark-h: 266.512;
+    --accent-dark-s: 82.692%;
+    --accent-dark-l: 79.608%;
+}
+
+/* ============================================================
+   ACCENT OVERRIDES
+   All HSL values sourced from official palette CSS.
+   4 rules per accent: light, dark/mocha, dark/frappe, dark/macchiato.
+   3-class rules override 2-class flavor rules at higher specificity.
+   ============================================================ */
+
+/* — Rosewater — */
+.ctp-accent-rosewater.theme-light            { --accent-light-h: 10.800; --accent-light-s: 58.824%; --accent-light-l: 66.667%; }
+.ctp-accent-rosewater.theme-dark             { --accent-dark-h:   9.600; --accent-dark-s:  55.556%; --accent-dark-l:  91.176%; }
+.ctp-accent-rosewater.theme-dark.ctp-frappe  { --accent-dark-h:  10.286; --accent-dark-s:  57.377%; --accent-dark-l:  88.039%; }
+.ctp-accent-rosewater.theme-dark.ctp-macchiato { --accent-dark-h: 10.000; --accent-dark-s: 57.692%; --accent-dark-l: 89.804%; }
+
+/* — Flamingo — */
+.ctp-accent-flamingo.theme-light             { --accent-light-h:  0.000; --accent-light-s: 59.763%; --accent-light-l: 66.863%; }
+.ctp-accent-flamingo.theme-dark              { --accent-dark-h:   0.000; --accent-dark-s:  58.730%; --accent-dark-l:  87.647%; }
+.ctp-accent-flamingo.theme-dark.ctp-frappe   { --accent-dark-h:   0.000; --accent-dark-s:  58.537%; --accent-dark-l:  83.922%; }
+.ctp-accent-flamingo.theme-dark.ctp-macchiato { --accent-dark-h:  0.000; --accent-dark-s: 58.333%; --accent-dark-l: 85.882%; }
+
+/* — Pink — */
+.ctp-accent-pink.theme-light                 { --accent-light-h: 316.034; --accent-light-s: 73.418%; --accent-light-l: 69.020%; }
+.ctp-accent-pink.theme-dark                  { --accent-dark-h:  316.471; --accent-dark-s:  71.831%; --accent-dark-l:  86.078%; }
+.ctp-accent-pink.theme-dark.ctp-frappe       { --accent-dark-h:  316.000; --accent-dark-s:  73.171%; --accent-dark-l:  83.922%; }
+.ctp-accent-pink.theme-dark.ctp-macchiato    { --accent-dark-h:  316.071; --accent-dark-s:  73.684%; --accent-dark-l:  85.098%; }
+
+/* — Mauve (default — explicit class for when Style Settings sets ctp-accent-mauve) — */
+.ctp-accent-mauve.theme-light                { --accent-light-h: 266.044; --accent-light-s: 85.047%; --accent-light-l: 58.039%; }
+.ctp-accent-mauve.theme-dark                 { --accent-dark-h:  267.407; --accent-dark-s:  83.505%; --accent-dark-l:  80.980%; }
+.ctp-accent-mauve.theme-dark.ctp-frappe      { --accent-dark-h:  276.667; --accent-dark-s:  59.016%; --accent-dark-l:  76.078%; }
+.ctp-accent-mauve.theme-dark.ctp-macchiato   { --accent-dark-h:  266.512; --accent-dark-s:  82.692%; --accent-dark-l:  79.608%; }
+
+/* — Red — */
+.ctp-accent-red.theme-light                  { --accent-light-h: 347.077; --accent-light-s: 86.667%; --accent-light-l: 44.118%; }
+.ctp-accent-red.theme-dark                   { --accent-dark-h:  343.269; --accent-dark-s:  81.250%; --accent-dark-l:  74.902%; }
+.ctp-accent-red.theme-dark.ctp-frappe        { --accent-dark-h:  358.812; --accent-dark-s:  67.785%; --accent-dark-l:  70.784%; }
+.ctp-accent-red.theme-dark.ctp-macchiato     { --accent-dark-h:  351.176; --accent-dark-s:  73.913%; --accent-dark-l:  72.941%; }
+
+/* — Maroon — */
+.ctp-accent-maroon.theme-light               { --accent-light-h: 354.783; --accent-light-s: 76.303%; --accent-light-l: 58.627%; }
+.ctp-accent-maroon.theme-dark                { --accent-dark-h:  350.400; --accent-dark-s:  65.217%; --accent-dark-l:  77.451%; }
+.ctp-accent-maroon.theme-dark.ctp-frappe     { --accent-dark-h:  357.778; --accent-dark-s:  65.854%; --accent-dark-l:  75.882%; }
+.ctp-accent-maroon.theme-dark.ctp-macchiato  { --accent-dark-h:  355.059; --accent-dark-s:  71.429%; --accent-dark-l:  76.667%; }
+
+/* — Peach — */
+.ctp-accent-peach.theme-light                { --accent-light-h:  21.975; --accent-light-s: 99.184%; --accent-light-l: 51.961%; }
+.ctp-accent-peach.theme-dark                 { --accent-dark-h:   22.957; --accent-dark-s:  92.000%; --accent-dark-l:  75.490%; }
+.ctp-accent-peach.theme-dark.ctp-frappe      { --accent-dark-h:   20.331; --accent-dark-s:  79.085%; --accent-dark-l:  70.000%; }
+.ctp-accent-peach.theme-dark.ctp-macchiato   { --accent-dark-h:   21.356; --accent-dark-s:  85.507%; --accent-dark-l:  72.941%; }
+
+/* — Yellow — */
+.ctp-accent-yellow.theme-light               { --accent-light-h:  34.948; --accent-light-s: 76.984%; --accent-light-l: 49.412%; }
+.ctp-accent-yellow.theme-dark                { --accent-dark-h:   41.351; --accent-dark-s:  86.047%; --accent-dark-l:  83.137%; }
+.ctp-accent-yellow.theme-dark.ctp-frappe     { --accent-dark-h:   39.529; --accent-dark-s:  62.044%; --accent-dark-l:  73.137%; }
+.ctp-accent-yellow.theme-dark.ctp-macchiato  { --accent-dark-h:   40.253; --accent-dark-s:  69.912%; --accent-dark-l:  77.843%; }
+
+/* — Green — */
+.ctp-accent-green.theme-light                { --accent-light-h: 109.231; --accent-light-s: 57.635%; --accent-light-l: 39.804%; }
+.ctp-accent-green.theme-dark                 { --accent-dark-h:  115.455; --accent-dark-s:  54.098%; --accent-dark-l:  76.078%; }
+.ctp-accent-green.theme-dark.ctp-frappe      { --accent-dark-h:   95.833; --accent-dark-s:  43.902%; --accent-dark-l:  67.843%; }
+.ctp-accent-green.theme-dark.ctp-macchiato   { --accent-dark-h:  105.217; --accent-dark-s:  48.252%; --accent-dark-l:  71.961%; }
+
+/* — Teal — */
+.ctp-accent-teal.theme-light                 { --accent-light-h: 183.231; --accent-light-s: 73.864%; --accent-light-l: 34.510%; }
+.ctp-accent-teal.theme-dark                  { --accent-dark-h:  170.000; --accent-dark-s:  57.353%; --accent-dark-l:  73.333%; }
+.ctp-accent-teal.theme-dark.ctp-frappe       { --accent-dark-h:  171.549; --accent-dark-s:  39.227%; --accent-dark-l:  64.510%; }
+.ctp-accent-teal.theme-dark.ctp-macchiato    { --accent-dark-h:  171.081; --accent-dark-s:  46.835%; --accent-dark-l:  69.020%; }
+
+/* — Sky — */
+.ctp-accent-sky.theme-light                  { --accent-light-h: 197.067; --accent-light-s: 96.567%; --accent-light-l: 45.686%; }
+.ctp-accent-sky.theme-dark                   { --accent-dark-h:  189.184; --accent-dark-s:  71.014%; --accent-dark-l:  72.941%; }
+.ctp-accent-sky.theme-dark.ctp-frappe        { --accent-dark-h:  189.091; --accent-dark-s:  47.826%; --accent-dark-l:  72.941%; }
+.ctp-accent-sky.theme-dark.ctp-macchiato     { --accent-dark-h:  188.780; --accent-dark-s:  59.420%; --accent-dark-l:  72.941%; }
+
+/* — Sapphire — */
+.ctp-accent-sapphire.theme-light             { --accent-light-h: 188.859; --accent-light-s: 69.953%; --accent-light-l: 41.765%; }
+.ctp-accent-sapphire.theme-dark              { --accent-dark-h:  198.500; --accent-dark-s:  75.949%; --accent-dark-l:  69.020%; }
+.ctp-accent-sapphire.theme-dark.ctp-frappe   { --accent-dark-h:  198.621; --accent-dark-s:  55.414%; --accent-dark-l:  69.216%; }
+.ctp-accent-sapphire.theme-dark.ctp-macchiato { --accent-dark-h: 198.641; --accent-dark-s: 65.605%; --accent-dark-l: 69.216%; }
+
+/* — Blue — */
+.ctp-accent-blue.theme-light                 { --accent-light-h: 219.907; --accent-light-s: 91.489%; --accent-light-l: 53.922%; }
+.ctp-accent-blue.theme-dark                  { --accent-dark-h:  217.168; --accent-dark-s:  91.870%; --accent-dark-l:  75.882%; }
+.ctp-accent-blue.theme-dark.ctp-frappe       { --accent-dark-h:  221.633; --accent-dark-s:  74.242%; --accent-dark-l:  74.118%; }
+.ctp-accent-blue.theme-dark.ctp-macchiato    { --accent-dark-h:  220.189; --accent-dark-s:  82.813%; --accent-dark-l:  74.902%; }
+
+/* — Lavender — */
+.ctp-accent-lavender.theme-light             { --accent-light-h: 230.935; --accent-light-s: 97.203%; --accent-light-l: 71.961%; }
+.ctp-accent-lavender.theme-dark              { --accent-dark-h:  231.892; --accent-dark-s:  97.368%; --accent-dark-l:  85.098%; }
+.ctp-accent-lavender.theme-dark.ctp-frappe   { --accent-dark-h:  238.909; --accent-dark-s:  66.265%; --accent-dark-l:  83.725%; }
+.ctp-accent-lavender.theme-dark.ctp-macchiato { --accent-dark-h: 234.462; --accent-dark-s: 82.278%; --accent-dark-l: 84.510%; }
